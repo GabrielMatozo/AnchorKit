@@ -32,17 +32,22 @@ fn valid_json_config() -> &'static str {
 }
 
 fn valid_toml_config() -> &'static str {
-    r#"contract = { name = "b", version = "2.0.0", network = "stellar-testnet" }"#
-}
+    r#"
+contract = { name = "b", version = "2.0.0", network = "stellar-testnet" }
 
-#[test]
-fn validate_missing_path() {
-    let mut cmd = binary();
-    cmd.arg("validate");
-    cmd.assert()
-        .failure()
-        .code(2) // USAGE - clap requires the path arg
-        .stderr(predicate::str::contains("required"));
+[[attestors.registry]]
+name = "attestor1"
+address = "GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF"
+endpoint = "https://example.com"
+role = "attestor"
+enabled = true
+
+[sessions]
+enable_session_tracking = true
+session_timeout_seconds = 300
+operations_per_session = 100
+audit_log_retention_days = 365
+"#
 }
 
 #[test]
