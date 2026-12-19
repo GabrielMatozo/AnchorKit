@@ -4775,7 +4775,7 @@ impl AnchorKitContract {
             .get::<_, CredentialPolicy>(&StorageKey::CredentialPolicy(attestor.clone()))
         {
             policy.last_rotated = now;
-            let policy_key = StorageKey::CredentialPolicy(attestor);
+            let policy_key = StorageKey::CredentialPolicy(attestor.clone());
             env.storage().persistent().set(&policy_key, &policy);
             env.storage()
                 .persistent()
@@ -4785,7 +4785,7 @@ impl AnchorKitContract {
         env.events().publish(
             (symbol_short!("admin"), symbol_short!("credrot")),
             CredentialRotated {
-                attestor,
+                attestor: attestor.clone(),
                 credential_type: cred.credential_type.clone(),
                 expires_at,
                 timestamp: now,
